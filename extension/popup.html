@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <div class="header">
+        <span id="label" class="label">🍅 番茄鐘</span>
+        <span id="round" class="round"></span>
+      </div>
+
+      <canvas id="time" class="time"></canvas>
+
+      <div class="bar-row">
+        <div class="bar"><div id="fill" class="fill"></div></div>
+        <span id="pct" class="pct">  0%</span>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn">開始</button>
+        <button id="pauseBtn" disabled>暫停</button>
+        <button id="skipBtn" disabled>跳過</button>
+        <button id="stopBtn" disabled>停止</button>
+      </div>
+
+      <button id="toggleSettings" class="link">⚙ 設定 / 統計</button>
+
+      <div id="panel" class="panel hidden">
+        <div class="settings">
+          <label>工作(分)<input type="number" id="work" min="1" /></label>
+          <label>短休(分)<input type="number" id="short" min="1" /></label>
+          <label>長休(分)<input type="number" id="long" min="1" /></label>
+          <label>幾輪長休<input type="number" id="rounds" min="1" /></label>
+          <label class="check"><input type="checkbox" id="sound" /> 聲音提醒</label>
+          <label class="check"><input type="checkbox" id="test" /> 測試模式(分鐘當秒)</label>
+          <button id="saveBtn">儲存設定</button>
+        </div>
+        <div id="stats" class="stats"></div>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

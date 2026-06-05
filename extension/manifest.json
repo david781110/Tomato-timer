@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "像素番茄鐘",
+  "version": "1.0.0",
+  "description": "像素風格的番茄鐘:專注計時、聲音提醒、每日統計。背景持續計時,時間到自動通知。",
+  "permissions": ["storage", "alarms", "notifications", "offscreen"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "番茄鐘",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

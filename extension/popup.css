@@ -1,0 +1,183 @@
+:root {
+  --bg: #1b1b1b;
+  --work: #ff5f5f;
+  --short: #87d787;
+  --long: #5fd7d7;
+  --gray: #585858;
+  --dim: #8a8a8a;
+  --yellow: #ffd75f;
+  --text: #d0d0d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 280px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: 12px;
+}
+
+.frame {
+  margin: 8px;
+  border: 2px solid var(--gray);
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-weight: bold;
+  color: var(--work);
+}
+
+.round {
+  color: var(--gray);
+}
+
+.time {
+  display: block;
+  margin: 8px auto 10px;
+  image-rendering: pixelated;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  border: 1px solid var(--gray);
+  background-color: #111;
+  /* 像素分段感 */
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 5px,
+    var(--bg) 5px,
+    var(--bg) 6px
+  );
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: var(--work);
+}
+
+.pct {
+  color: var(--yellow);
+  white-space: pre;
+}
+
+.controls {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.controls button {
+  flex: 1;
+}
+
+button {
+  background: #2c2c2c;
+  color: var(--text);
+  border: 1px solid var(--gray);
+  padding: 5px 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  border-radius: 3px;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--work);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.link {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--gray);
+  text-align: center;
+}
+
+.panel {
+  margin-top: 8px;
+  border-top: 1px dashed var(--gray);
+  padding-top: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--gray);
+}
+
+.settings label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  grid-column: span 2;
+  color: var(--text);
+}
+
+.settings input[type="number"] {
+  width: 100%;
+  background: #161616;
+  color: var(--text);
+  border: 1px solid var(--gray);
+  padding: 3px;
+  font-family: inherit;
+}
+
+.settings #saveBtn {
+  grid-column: span 2;
+}
+
+.stats {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.stats .recent-title {
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.stats .recent {
+  color: var(--dim);
+}

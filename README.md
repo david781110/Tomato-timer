@@ -108,6 +108,23 @@ python pomodoro.py start --test --rounds 2
 
 只有**完整完成**的工作番茄才會計入;跳過或中途離開的不算。即使檔案損毀,程式也能照常啟動(自動回到空統計)。
 
+## 🧩 Chrome 擴充功能版
+
+除了終端機版,本專案另含一個 **Chrome 擴充功能**(`extension/` 資料夾),把同樣的像素番茄鐘搬到瀏覽器工具列,點圖示就能用,且**背景持續計時**——關掉視窗、切換分頁都繼續跑,時間到自動跳系統通知並響鈴。
+
+> 跨平台:擴充功能版在 Windows / macOS / Linux 的 Chrome 都能用(不像終端機版依賴 Windows 專屬模組)。
+
+**安裝(個人自用,免上架):**
+
+1. 開啟 Chrome,網址列輸入 `chrome://extensions/`
+2. 開啟右上角的 **開發者模式**
+3. 點 **載入未封裝項目**,選擇本專案的 `extension/` 資料夾
+4. 工具列出現 🍅 番茄圖示,點它即可開始
+
+技術重點:Manifest V3、用 `chrome.alarms` + 截止時間做背景計時、`chrome.storage.local` 存統計與設定、offscreen document 以 Web Audio 響鈴、canvas 重現像素方塊數字。設定與統計都在 popup 內的「⚙ 設定 / 統計」展開。
+
+> 圖示由 `extension/icons/gen_icons.py` 以純標準函式庫產生,想換樣式可改該腳本重跑。
+
 ## 🗂️ 專案結構
 
 ```
@@ -119,8 +136,16 @@ First_CC\
 ├── notify.py       # 聲音與橫幅提醒
 ├── test_smoke.py   # 冒煙測試
 ├── 番茄鐘.bat       # 一鍵啟動捷徑(Windows)
-└── data\
-    └── stats.json  # 統計資料(首次完成番茄時自動建立)
+├── data\
+│   └── stats.json  # 統計資料(首次完成番茄時自動建立)
+└── extension\      # Chrome 擴充功能版(Manifest V3,瀏覽器內使用)
+    ├── manifest.json
+    ├── background.js   # service worker:狀態機、alarms、通知、響鈴
+    ├── offscreen.html / offscreen.js  # Web Audio 響鈴
+    ├── popup.html / popup.css / popup.js  # 介面與控制
+    ├── pixel.js        # canvas 像素數字
+    ├── stats.js        # chrome.storage 統計
+    └── icons\          # 圖示與產生腳本
 ```
 
 ## 🧪 測試
