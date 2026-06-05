@@ -2,6 +2,8 @@
 
 一個純 Python、零安裝的**像素風格**終端機番茄鐘。專注計時、聲音提醒、每日統計,全部用 Python 標準函式庫實作,免裝任何套件。
 
+> 📦 **GitHub**:<https://github.com/david781110/Tomato-timer>
+
 ```
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃  🍅 專注中                 輪次 1/4  ┃
@@ -31,7 +33,20 @@
 
 ## 🚀 快速開始
 
-需求:**Windows** + **Python 3**(用 `python --version` 確認)。
+需求:**Windows** + **Python 3**(用 `python --version` 確認)。**無需** `pip install`——全程只用 Python 標準函式庫。
+
+### 1. 取得專案
+
+用 git 從 GitHub 複製:
+
+```powershell
+git clone https://github.com/david781110/Tomato-timer.git
+cd Tomato-timer
+```
+
+> 沒有 git 也可以:到 <https://github.com/david781110/Tomato-timer> 按 **Code → Download ZIP**,下載後解壓縮即可。
+
+### 2. 啟動
 
 最簡單的方式 — 直接雙擊 **`番茄鐘.bat`**,即以預設值開始。
 
