@@ -4,3 +4,6 @@ __pycache__/
 
 # 個人統計資料
 data/
+
+# Claude Code 本機設定
+.claude/
