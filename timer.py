@@ -78,17 +78,18 @@ class PomodoroSession:
         paused = False
         frozen_remaining = 0.0
         last_drawn = None        # 上次繪製的剩餘整數秒,變化時才重繪
-        height = [None]          # 已繪製的框高度(用 list 讓內層函式可改寫)
+        height = None            # 已繪製的框高度
 
         def draw(remaining_int):
+            nonlocal height
             lines = pixel.build_frame(phase, remaining_int, total, round_no,
                                       self.settings.rounds_per_long, paused)
             buf = ""
-            if height[0] is not None:
-                buf += f"\x1b[{height[0]}F"   # 游標上移 n 行並回到第一欄
+            if height is not None:
+                buf += f"\x1b[{height}F"   # 游標上移 n 行並回到第一欄
             for ln in lines:
                 buf += "\x1b[2K" + ln + "\n"   # 清整行後重印
-            height[0] = len(lines)
+            height = len(lines)
             sys.stdout.write(buf)
             sys.stdout.flush()
 
@@ -141,7 +142,7 @@ class PomodoroSession:
 
                 # result == "done"
                 if phase == "work":
-                    stats.record_pomodoro(s.stats_path, s.work_min)
+                    stats.record_pomodoro(s.stats_path, minutes)
                 notify.banner(PHASE_END_MESSAGE.get(phase, "時間到!"))
                 notify.play_alert(s.sound_on)
                 print()

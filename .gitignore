@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# 個人統計資料
+data/

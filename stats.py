@@ -15,6 +15,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 VERSION = 1
+WIDTH = 36  # 統計輸出的框線寬度
 
 
 def _empty_stats() -> dict:
@@ -70,13 +71,13 @@ def show_stats(path: Path, show_all: bool = False) -> None:
     data = load_stats(path)
     daily = data["daily"]
 
-    print("=" * 36)
+    print("=" * WIDTH)
     print(" 番茄鐘統計")
-    print("=" * 36)
+    print("=" * WIDTH)
 
     if not daily:
         print(" 目前還沒有任何紀錄,開始你的第一顆番茄吧!")
-        print("=" * 36)
+        print("=" * WIDTH)
         return
 
     today = date.today().isoformat()
@@ -87,12 +88,12 @@ def show_stats(path: Path, show_all: bool = False) -> None:
 
     total_count = sum(d["count"] for d in daily.values())
     total_minutes = sum(d["focus_minutes"] for d in daily.values())
-    print("-" * 36)
+    print("-" * WIDTH)
     print(f" 累積:完成 {total_count} 顆,專注 {_format_minutes(total_minutes)}")
     print(f" 共記錄 {len(daily)} 天")
 
     # 近 7 天(或全部)逐日明細
-    print("-" * 36)
+    print("-" * WIDTH)
     if show_all:
         print(" 完整歷史:")
         days = sorted(daily.keys(), reverse=True)
@@ -108,4 +109,4 @@ def show_stats(path: Path, show_all: bool = False) -> None:
                   f"{_format_minutes(info['focus_minutes'])}")
     else:
         print("   (近 7 天無紀錄)")
-    print("=" * 36)
+    print("=" * WIDTH)
